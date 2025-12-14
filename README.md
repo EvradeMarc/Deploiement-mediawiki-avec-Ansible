@@ -70,17 +70,17 @@ Ansible ne lance pas la commande ping, il lance un module qui fait la même chos
 ### Communication avec les nodes (à faire de puis le node manager)
 
 #### Vérification que python est installé sur les nodes - utilisation du module raw 
-
   `ansible -i inventaire.ini -m raw -a "apt install -y python3" http1 --user root --ask-pass`
-  Exemple de sortie attendue :
-  ```
+
+Exemple de sortie attendue :
+```
   http1 | CHANGED | rc=0 >>
   python3 is already the newest version (3.13.5-1).
   python3 set to manually installed.
   Summary:
 	  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
 	Shared connection to bdd1 closed.
-  ```
+```
 
 #### Création d'un utilisateur sur les nodes
 
@@ -91,11 +91,11 @@ Ansible ne lance pas la commande ping, il lance un module qui fait la même chos
         - * "secretsalt" est ce qu’on appelle le *sel*. C’est un mot qui permet de renforcer la sécurité de l’algorithme en apportant une inconnue en plus dans le processus de cryptage du mot de passe*
          
   Exemple de sortie attendue :
-      ```
+  ```
       localhost | SUCCESS => {
           "msg": "$6$rounds=656000$secretsalt$n5LY9Y4Ef8Fw4DZNJ0IVBetYyus0hsxF4qUXdjL1YtdJxVXdPJ6Tz.LaHX/gFCWXONt9YASTDX5I5PMYyAbtK1"
       	}
-      ```
+  ```
 
   Création de l'utilisateur proporement dite :
         `ansible -i inventaire.ini -m user -a 'name=user-ansible password=$6$rounds=656000$secretsalt$n5LY9Y4Ef8Fw4DZNJ0IVBetYyus0hsxF4qUXdjL1YtdJxVXdPJ6Tz.LaHX/gFCWXONt9YASTDX5I5PMYyAbtK1' --user root --ask-pass all`
@@ -182,7 +182,7 @@ Ansible ne lance pas la commande ping, il lance un module qui fait la même chos
  `ansible -i inventaire.ini -m authorized_key -a 'user=user-ansible state=present key="{{ lookup("file", "/home/user-ansible/.ssh/id_ecdsa.pub") }}"' --user user-ansible --ask-pass --become --ask-become-pass all`
 
 Exemple de sortie attendue :
-  ```
+```
   http1 | CHANGED => {
     "ansible_facts": {
         "discovered_interpreter_python": "/usr/bin/python3.13"
@@ -258,7 +258,6 @@ Voici les commandes  :
 ```
 
 Exemple de sortie attendue :
-
 ```
   (ansible) user-ansible@node-manager:~$ ansible-playbook -i inventaire.ini --user user-ansible --become --ask-become-pass install-apache.yml BECOME password: PLAY [Installation apache] *************************************************************************************** TASK [Gathering Facts] ******************************************************************************************* ok: [http1] TASK [apache : apache installation] ****************************************************************************** changed: [http1] TASK [apache : apache service activation] ************************************************************************ ok: [http1] TASK [apache : install php packages] ***************************************************************************** changed: [http1] RUNNING HANDLER [apache : apache restart] ************************************************************************ changed: [http1] PLAY RECAP ******************************************************************************************************* 
   http1 : ok=5 changed=3 unreachable=0 failed=0 skipped=0 rescued=0 ignored=0
